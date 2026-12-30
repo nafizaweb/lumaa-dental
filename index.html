@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dental Clinic</title>
+<meta name="description" content="Dental clinic: cleaning, fillings, orthodontics, implants, Hollywood smile. Book on WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<script src="content.js"></script>
+<style>
+  :root{
+    --ink:#061219; --navy:#0a2230; --navy2:#0f2f42;
+    --teal:#14b8a6; --cyan:#38bdf8; --violet:#a78bfa; --gold:#f5c26b;
+    --text:#0f1f2a; --muted:#5b6b76; --line:#e4ecf0; --soft:#f3f8fa; --white:#fff;
+    --grad:linear-gradient(120deg,#2dd4bf 0%,#38bdf8 55%,#a78bfa 100%);
+    --r:22px; --shadow:0 20px 60px rgba(6,18,25,.12);
+    --font:'Cairo',system-ui,sans-serif;
+  }
+  html[lang="en"]{--font:'Plus Jakarta Sans','Cairo',system-ui,sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font);color:var(--text);background:var(--white);line-height:1.75;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%}
+  .container{width:min(1180px,92%);margin-inline:auto}
+  section{scroll-margin-top:80px}
+
+  /* ---------- buttons ---------- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 28px;border-radius:999px;font-weight:700;font-family:inherit;font-size:1rem;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s;white-space:nowrap}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.primary{background:var(--grad);color:#04212b;box-shadow:0 10px 30px rgba(56,189,248,.35)}
+  .btn.primary:hover{box-shadow:0 14px 40px rgba(56,189,248,.5)}
+  .btn.glass{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(10px)}
+  .btn.glass:hover{background:rgba(255,255,255,.15)}
+  .btn.dark{background:var(--navy);color:#fff}
+  .btn.wa{background:#25d366;color:#fff}
+  .btn svg{width:20px;height:20px;flex:none}
+
+  /* ---------- top bars ---------- */
+  .demo-bar{background:#fff4d6;color:#7a5a00;text-align:center;font-size:.8rem;padding:4px}
+  .offer{background:linear-gradient(90deg,#f5c26b,#fb923c);color:#3b1d00;text-align:center;font-weight:700;padding:9px 4%;font-size:.95rem}
+  .offer a{text-decoration:underline;margin-inline-start:6px}
+
+  /* ---------- header ---------- */
+  header{position:sticky;top:0;z-index:50;transition:background .3s,box-shadow .3s}
+  header.dark-mode{background:rgba(6,18,25,.55);backdrop-filter:blur(14px)}
+  header.scrolled{background:rgba(255,255,255,.9);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:18px;height:76px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;white-space:nowrap;color:#fff}
+  header.scrolled .logo{color:var(--text)}
+  .logo-mark{width:38px;height:38px;border-radius:12px;background:var(--grad);display:grid;place-items:center}
+  .logo-mark svg{width:22px;height:22px}
+  .links{display:flex;gap:26px;font-weight:600;color:rgba(255,255,255,.85)}
+  header.scrolled .links{color:var(--muted)}
+  .links a{white-space:nowrap;transition:color .2s}
+  .links a:hover{color:var(--cyan)}
+  .nav-actions{display:flex;align-items:center;gap:10px}
+  .lang-btn{background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:8px 16px;font-family:'Plus Jakarta Sans','Cairo',sans-serif;font-weight:700;cursor:pointer}
+  header.scrolled .lang-btn{color:var(--text);border-color:var(--line)}
+  .nav .btn{padding:10px 22px}
+  .menu-btn{display:none;background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer}
+  header.scrolled .menu-btn{color:var(--text)}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;background:radial-gradient(1200px 600px at 80% -10%,#123b52 0%,transparent 60%),linear-gradient(180deg,var(--ink),var(--navy));color:#fff;padding:70px 0 150px;margin-top:-76px;padding-top:146px;overflow:hidden}
+  .grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%)}
+  .blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.55;animation:drift 14s ease-in-out infinite alternate}
+  .blob.b1{width:420px;height:420px;background:#14b8a6;top:-80px;inset-inline-start:-120px}
+  .blob.b2{width:380px;height:380px;background:#6d5bd0;bottom:-120px;inset-inline-end:10%;animation-delay:-6s}
+  @keyframes drift{to{transform:translate(60px,40px) scale(1.15)}}
+  .hero-in{position:relative;display:grid;grid-template-columns:1.15fr 1fr;gap:50px;align-items:center}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);padding:6px 16px;border-radius:999px;font-size:.9rem;backdrop-filter:blur(8px)}
+  .stars{color:#fbbf24;letter-spacing:1px}
+  .hero h1{font-size:clamp(2.3rem,5vw,4rem);line-height:1.2;font-weight:900;margin:22px 0 18px;letter-spacing:-.5px}
+  html[lang="en"] .hero h1{letter-spacing:-1.5px}
+  .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.sub{color:rgba(255,255,255,.75);font-size:1.15rem;max-width:560px;margin-bottom:30px}
+  .actions{display:flex;gap:12px;flex-wrap:wrap}
+  .checks{display:flex;gap:22px;flex-wrap:wrap;margin-top:30px;color:rgba(255,255,255,.8);font-size:.95rem}
+  .checks span::before{content:"✓";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(45,212,191,.2);color:#2dd4bf;font-size:.75rem;font-weight:900;margin-inline-end:8px}
+
+  .hero-art{position:relative;height:460px;display:grid;place-items:center}
+  .ring{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.12)}
+  .ring.r1{width:360px;height:360px}
+  .ring.r2{width:460px;height:460px;border-style:dashed;animation:spin 60s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .glow{position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(56,189,248,.45),transparent 70%)}
+  .hero-tooth{position:relative;width:210px;height:240px;filter:drop-shadow(0 30px 50px rgba(56,189,248,.35));animation:float 6s ease-in-out infinite}
+  @keyframes float{50%{transform:translateY(-16px)}}
+  .spark{position:absolute;color:#fff;animation:twinkle 2.5s ease-in-out infinite}
+  .spark.s1{top:24%;left:60%;font-size:1.6rem}
+  .spark.s2{top:62%;left:36%;font-size:1rem;animation-delay:-1.2s}
+  @keyframes twinkle{50%{opacity:.2;transform:scale(.6)}}
+  .float-card{position:absolute;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(14px);border-radius:18px;padding:12px 18px;display:flex;align-items:center;gap:12px;box-shadow:0 20px 40px rgba(0,0,0,.25);animation:float 7s ease-in-out infinite}
+  .float-card .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--grad);color:#04212b;font-weight:900}
+  .float-card b{display:block;font-size:1.15rem;line-height:1.2}
+  .float-card small{color:rgba(255,255,255,.7);font-size:.8rem}
+  .fc1{top:8%;left:0}
+  .fc2{bottom:12%;right:0;animation-delay:-2s}
+  .fc3{bottom:2%;left:8%;animation-delay:-4s}
+
+  /* ---------- stats ---------- */
+  .stats{position:relative;margin-top:-90px;z-index:5}
+  .stats-card{background:#fff;border-radius:28px;box-shadow:var(--shadow);display:grid;grid-template-columns:repeat(4,1fr);padding:30px 10px}
+  .stat{text-align:center;padding:6px 10px;border-inline-start:1px solid var(--line)}
+  .stat:first-child{border:0}
+  .stat b{display:block;font-size:2.3rem;font-weight:900;line-height:1.2;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-family:'Plus Jakarta Sans','Cairo',sans-serif}
+  .stat span{color:var(--muted);font-weight:600}
+
+  /* ---------- marquee ---------- */
+  .brands{padding:46px 0 10px;text-align:center}
+  .brands small{color:var(--muted);font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:.8rem}
+  .marquee{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);margin-top:16px}
+  .marquee-track{display:flex;gap:60px;width:max-content;animation:marquee 28s linear infinite}
+  .marquee-track span{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1.4rem;color:#9fb0ba;white-space:nowrap}
+  @keyframes marquee{to{transform:translateX(-50%)}}
+
+  /* ---------- sections ---------- */
+  .sec{padding:100px 0}
+  .head{text-align:center;max-width:680px;margin:0 auto 54px}
+  .tag{display:inline-block;font-weight:800;font-size:.85rem;color:#0e9488;background:#e6fbf8;border-radius:999px;padding:4px 14px;margin-bottom:12px}
+  .head h2,.h2{font-size:clamp(1.9rem,3.5vw,2.8rem);font-weight:900;line-height:1.3}
+  .head p{color:var(--muted);font-size:1.08rem;margin-top:10px}
+
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .svc{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:30px;overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s}
+  .svc::after{content:"";position:absolute;inset:auto -40% -60% auto;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(56,189,248,.18),transparent 70%);opacity:0;transition:opacity .3s}
+  .svc:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:transparent}
+  .svc:hover::after{opacity:1}
+  .svc .ic{width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,#e6fbf8,#e0f2fe);display:grid;place-items:center;color:#0e9488;margin-bottom:18px}
+  .svc .ic svg{width:28px;height:28px}
+  .svc h3{font-size:1.2rem;font-weight:800;margin-bottom:6px}
+  .svc p{color:var(--muted);font-size:.97rem}
+  .svc .price{display:inline-block;margin-top:16px;font-weight:800;color:var(--navy);background:var(--soft);padding:4px 14px;border-radius:999px;font-size:.92rem}
+
+  /* ---------- hollywood ---------- */
+  .hw{background:linear-gradient(180deg,var(--navy),var(--ink));color:#fff;position:relative;overflow:hidden}
+  .hw .blob.b1{top:auto;bottom:-150px}
+  .hw-in{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .hw .tag{background:rgba(245,194,107,.15);color:var(--gold)}
+  .hw p.lead{color:rgba(255,255,255,.72);font-size:1.08rem;margin:14px 0 26px}
+  .steps{display:grid;gap:14px;margin-bottom:28px}
+  .step{display:flex;gap:16px;align-items:flex-start;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:16px}
+  .step i{font-style:normal;flex:none;width:38px;height:38px;border-radius:12px;background:var(--grad);color:#04212b;display:grid;place-items:center;font-weight:900;font-family:'Plus Jakarta Sans',sans-serif}
+  .step b{display:block}
+  .step small{color:rgba(255,255,255,.65);font-size:.92rem}
+  .hw-price{display:flex;align-items:baseline;gap:10px;margin-bottom:24px;flex-wrap:wrap}
+  .hw-price span{color:rgba(255,255,255,.7)}
+  .hw-price b{font-size:2.6rem;font-weight:900;color:var(--gold);font-family:'Plus Jakarta Sans','Cairo',sans-serif}
+  .hw-visual{position:relative;aspect-ratio:4/5;border-radius:30px;overflow:hidden;background:linear-gradient(160deg,#173f55,#0b2232);border:1px solid rgba(255,255,255,.1);display:grid;place-items:center;background-size:cover;background-position:center}
+  .hw-visual .hint{position:absolute;bottom:18px;inset-inline:18px;text-align:center;color:rgba(255,255,255,.6);font-size:.85rem;border:1px dashed rgba(255,255,255,.25);border-radius:12px;padding:8px}
+  .hw-visual svg{width:46%;filter:drop-shadow(0 20px 40px rgba(56,189,248,.35))}
+  .hw-visual.has-img svg,.hw-visual.has-img .hint{display:none}
+
+  /* ---------- before/after ---------- */
+  .ba-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .ba-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px;box-shadow:0 10px 30px rgba(6,18,25,.05)}
+  .ba-card h3{text-align:center;font-size:1.05rem;font-weight:800;padding:12px 0 4px}
+  .ba{--pos:50%;position:relative;aspect-ratio:1;border-radius:16px;overflow:hidden;user-select:none;touch-action:pan-y}
+  .ba-layer{position:absolute;inset:0;display:grid;place-items:center;background-size:cover;background-position:center}
+  .ba-layer svg{width:42%}
+  .ba-layer.after{background-color:#dff7fb;background-image:radial-gradient(circle at 50% 40%,#fff,#c9eef6)}
+  .ba-layer.before{background-color:#e9e1cf;background-image:radial-gradient(circle at 50% 40%,#f2ead8,#d6c7a6);clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+  .ba.has-img .ba-layer svg{display:none}
+  .ba-line{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.3);pointer-events:none}
+  .ba-line::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--navy);font-weight:900;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+  .ba-lbl{position:absolute;top:12px;background:rgba(6,18,25,.65);color:#fff;font-size:.78rem;font-weight:700;padding:3px 12px;border-radius:999px;pointer-events:none}
+  .ba-lbl.l{left:12px}.ba-lbl.r{right:12px}
+  .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+
+  /* ---------- trust ---------- */
+  .trust{background:var(--soft)}
+  .trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .tcard{background:#fff;border-radius:var(--r);padding:30px 22px;text-align:center;border:1px solid var(--line)}
+  .tcard b{display:block;font-size:2rem;font-weight:900;color:var(--navy);font-family:'Plus Jakarta Sans','Cairo',sans-serif}
+  .tcard span{color:var(--muted);font-weight:600}
+  .tcard .ic{width:52px;height:52px;margin:0 auto 12px;border-radius:16px;background:var(--grad);display:grid;place-items:center;color:#04212b}
+  .tcard .ic svg{width:26px;height:26px}
+
+  /* ---------- reviews ---------- */
+  .rating-badge{display:inline-flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 20px;margin-top:16px;box-shadow:0 8px 24px rgba(6,18,25,.06)}
+  .rating-badge b{font-size:1.3rem;font-family:'Plus Jakarta Sans',sans-serif}
+  .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .review{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px;position:relative}
+  .review::before{content:"\201C";position:absolute;top:6px;inset-inline-end:22px;font-size:4.5rem;line-height:1;color:#e0f2fe;font-family:Georgia,serif}
+  .review p{margin:10px 0 16px}
+  .review .who{display:flex;align-items:center;gap:10px;font-weight:700}
+  .review .av{width:40px;height:40px;border-radius:50%;background:var(--grad);display:grid;place-items:center;color:#04212b;font-weight:900}
+  .review.empty{border:2px dashed #c8dbe2;background:var(--soft);color:var(--muted);display:grid;place-items:center;text-align:center;min-height:180px}
+  .review.empty::before{display:none}
+
+  /* ---------- doctor ---------- */
+  .doc-in{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}
+  .doc-photo{position:relative;aspect-ratio:4/5;border-radius:30px;background:var(--grad);overflow:hidden;display:grid;place-items:center;background-size:cover;background-position:center}
+  .doc-photo .ph-ic{font-size:6rem;opacity:.9}
+  .doc-photo .hint{position:absolute;bottom:16px;inset-inline:16px;text-align:center;font-size:.8rem;color:#04212b;background:rgba(255,255,255,.6);border-radius:10px;padding:6px}
+  .doc-photo.has-img .ph-ic,.doc-photo.has-img .hint{display:none}
+  .doc-badge{position:absolute;bottom:24px;inset-inline-start:-20px;background:#fff;border-radius:18px;padding:14px 20px;box-shadow:var(--shadow);font-weight:800}
+  .doc-badge b{display:block;font-size:1.6rem;color:var(--teal);font-family:'Plus Jakarta Sans','Cairo',sans-serif}
+  .doc-wrap{position:relative}
+  .quals{list-style:none;display:grid;gap:12px;margin-top:22px}
+  .quals li{display:flex;gap:12px;align-items:center;background:var(--soft);border-radius:14px;padding:12px 16px;font-weight:600}
+  .quals li::before{content:"✓";flex:none;width:26px;height:26px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-weight:900;color:#04212b;font-size:.8rem}
+
+  /* ---------- booking ---------- */
+  .book{background:linear-gradient(180deg,var(--ink),var(--navy));color:#fff;position:relative;overflow:hidden}
+  .book .tag{background:rgba(45,212,191,.15);color:#5eead4}
+  .book .head p{color:rgba(255,255,255,.7)}
+  .book-in{position:relative;display:grid;grid-template-columns:1.2fr 1fr;gap:30px}
+  form{background:#fff;color:var(--text);border-radius:26px;padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:16px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+  form .full{grid-column:1/-1}
+  label{font-weight:700;font-size:.92rem;display:block}
+  input,select,textarea{width:100%;padding:13px 14px;border:1px solid #d6e2e7;border-radius:12px;font-family:inherit;font-size:1rem;margin-top:6px;background:#fbfdfe;color:var(--text)}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--cyan);border-color:transparent}
+  .info{display:grid;gap:16px;align-content:start}
+  .ibox{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:22px}
+  .ibox h3{font-size:1.05rem;margin-bottom:8px;display:flex;gap:8px;align-items:center}
+  .ibox p{color:rgba(255,255,255,.75)}
+  .hours-row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.15);color:rgba(255,255,255,.8)}
+  .hours-row:last-child{border:0}
+
+  .map iframe{width:100%;height:380px;border:0;border-radius:26px;display:block;background:var(--soft)}
+
+  footer{background:var(--ink);color:#93a9b3;padding:34px 0;font-size:.92rem}
+  .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+  .foot a{color:#fff;font-weight:700}
+
+  .wa-float{position:fixed;bottom:22px;inset-inline-end:22px;width:60px;height:60px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 30px rgba(37,211,102,.45);z-index:60;animation:pulse 2.4s infinite}
+  .wa-float svg{width:30px;height:30px}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+
+  /* reveal on scroll */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1080px){
+    .links{display:none;position:absolute;top:76px;inset-inline:0;background:#fff;color:var(--text)!important;flex-direction:column;padding:18px 4%;gap:14px;box-shadow:0 20px 30px rgba(0,0,0,.08)}
+    .links.open{display:flex}
+    .menu-btn{display:block}
+    .services,.reviews,.ba-grid{grid-template-columns:repeat(2,1fr)}
+    .trust-grid{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:820px){
+    .nav .btn{display:none}
+    .hero{padding-bottom:130px}
+    .hero-in,.hw-in,.doc-in,.book-in{grid-template-columns:1fr}
+    .hero-art{height:360px}
+    .ring.r1{width:280px;height:280px}.ring.r2{width:350px;height:350px}
+    .hero-tooth{width:160px;height:185px}
+    .stats-card{grid-template-columns:repeat(2,1fr);row-gap:22px}
+    .stat:nth-child(3){border:0}
+    .sec{padding:70px 0}
+    .services,.reviews,.ba-grid{grid-template-columns:1fr}
+    form{grid-template-columns:1fr;padding:24px}
+    .doc-badge{inset-inline-start:12px}
+    .hw-visual{aspect-ratio:1}
+  }
+  @media (max-width:420px){
+    .float-card{padding:8px 12px}
+    .float-card .ic{width:32px;height:32px}
+    .trust-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- shared SVG -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gTooth" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b7ecfb"/></linearGradient>
+    <linearGradient id="gStain" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#efe2bd"/><stop offset="1" stop-color="#b8975c"/></linearGradient>
+    <symbol id="tooth" viewBox="0 0 140 160"><path d="M70 22C58 12 40 10 30 18 16 28 16 52 22 70c6 18 10 34 14 54 4 20 10 28 18 26 8-2 8-22 12-34 2-6 6-6 8 0 4 12 4 32 12 34 8 2 14-6 18-26 4-20 8-36 14-54 6-18 6-42-8-52-10-8-28-6-40 4z"/></symbol>
+    <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></symbol>
+  </defs>
+</svg>
+
+<div class="demo-bar" id="demoBar" hidden data-i18n="demo"></div>
+<div class="offer" id="offerBar" hidden>🎁 <span data-bind="offer"></span><a href="#booking" data-i18n="bookToday"></a></div>
+
+<header id="hdr" class="dark-mode">
+  <div class="container nav">
+    <a href="#top" class="logo">
+      <span class="logo-mark"><svg><use href="#tooth" fill="#04212b"/></svg></span>
+      <span data-bind="name"></span>
+    </a>
+    <nav class="links" id="links">
+      <a href="#services" data-i18n="navServices"></a>
+      <a href="#hollywood" data-i18n="navHollywood"></a>
+      <a href="#results" data-i18n="navResults"></a>
+      <a href="#reviews" data-i18n="navReviews"></a>
+      <a href="#doctor" data-i18n="navDoctor"></a>
+    </nav>
+    <div class="nav-actions">
+      <button class="lang-btn" id="langBtn" data-i18n="langBtn"></button>
+      <a href="#booking" class="btn primary" data-i18n="bookNow"></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="grid-bg"></div><div class="blob b1"></div><div class="blob b2"></div>
+  <div class="container hero-in">
+    <div class="reveal">
+      <span class="pill"><span class="stars">★★★★★</span><b data-bind="rating"></b><span data-i18n="heroPill"></span></span>
+      <h1><span data-i18n="heroH1a"></span><br><span class="grad" data-i18n="heroH1b"></span></h1>
+      <p class="sub" data-i18n="heroSub"></p>
+      <div class="actions">
+        <a href="#booking" class="btn primary" data-i18n="bookNow"></a>
+        <a class="btn glass js-wa" target="_blank" rel="noopener"><svg><use href="#wa"/></svg><span data-i18n="whatsapp"></span></a>
+      </div>
+      <div class="checks"><span data-i18n="chk1"></span><span data-i18n="chk2"></span><span data-i18n="chk3"></span></div>
+    </div>
+    <div class="hero-art reveal" dir="ltr">
+      <div class="ring r2"></div><div class="ring r1"></div><div class="glow"></div>
+      <svg class="hero-tooth"><use href="#tooth" fill="url(#gTooth)"/></svg>
+      <span class="spark s1">✦</span><span class="spark s2">✦</span>
+      <div class="float-card fc1"><span class="ic">🛡</span><div><b data-bind="gImplant"></b><small data-i18n="implantWarranty"></small></div></div>
+      <div class="float-card fc2"><span class="ic">₤</span><div><b data-bind="checkup"></b><small data-i18n="checkupLabel"></small></div></div>
+      <div class="float-card fc3"><span class="ic">✦</span><div><b data-i18n="originalShort"></b><small data-i18n="originalMaterials"></small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="container">
+    <div class="stats-card reveal">
+      <div class="stat"><b data-count="years">0</b><span data-i18n="statYears"></span></div>
+      <div class="stat"><b data-count="patients">0</b><span data-i18n="statPatients"></span></div>
+      <div class="stat"><b data-count="doctors">0</b><span data-i18n="statDoctors"></span></div>
+      <div class="stat"><b data-count="rating">0</b><span data-i18n="statRating"></span></div>
+    </div>
+  </div>
+</div>
+
+<!-- BRANDS -->
+<div class="brands">
+  <small data-i18n="brandsTitle"></small>
+  <div class="marquee" dir="ltr"><div class="marquee-track" id="marquee"></div></div>
+</div>
+
+<!-- SERVICES -->
+<section class="sec" id="services">
+  <div class="container">
+    <div class="head reveal"><span class="tag" data-i18n="servicesTag"></span><h2 data-i18n="servicesTitle"></h2><p data-i18n="servicesSub"></p></div>
+    <div class="services" id="servicesGrid"></div>
+  </div>
+</section>
+
+<!-- HOLLYWOOD -->
+<section class="sec hw" id="hollywood">
+  <div class="blob b1"></div>
+  <div class="container hw-in">
+    <div class="reveal">
+      <span class="tag" data-i18n="hwTag"></span>
+      <h2 class="h2"><span data-i18n="hwTitleA"></span> <span class="grad" data-i18n="hwTitleB"></span></h2>
+      <p class="lead" data-i18n="hwSub"></p>
+      <div class="steps">
+        <div class="step"><i>1</i><div><b data-i18n="hwStep1"></b><small data-i18n="hwStep1d"></small></div></div>
+        <div class="step"><i>2</i><div><b data-i18n="hwStep2"></b><small data-i18n="hwStep2d"></small></div></div>
+        <div class="step"><i>3</i><div><b data-i18n="hwStep3"></b><small data-i18n="hwStep3d"></small></div></div>
+      </div>
+      <div class="hw-price"><span data-i18n="hwPriceLabel"></span><b data-bind="veneer"></b><span data-i18n="currency"></span></div>
+      <div class="actions">
+        <a href="#booking" class="btn primary" data-i18n="hwCta"></a>
+        <a href="#results" class="btn glass" data-i18n="seeResults"></a>
+      </div>
+    </div>
+    <div class="hw-visual reveal" data-img="images/hollywood.jpg">
+      <svg viewBox="0 0 140 160"><use href="#tooth" fill="url(#gTooth)"/></svg>
+      <div class="hint" data-i18n="hwImgHint"></div>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE / AFTER -->
+<section class="sec" id="results">
+  <div class="container">
+    <div class="head reveal"><span class="tag" data-i18n="resultsTag"></span><h2 data-i18n="resultsTitle"></h2><p data-i18n="resultsSub"></p></div>
+    <div class="ba-grid" id="baGrid"></div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="sec trust">
+  <div class="container">
+    <div class="head reveal"><span class="tag" data-i18n="trustTag"></span><h2 data-i18n="trustTitle"></h2></div>
+    <div class="trust-grid">
+      <div class="tcard reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><b data-bind="gImplant"></b><span data-i18n="tImplant"></span></div>
+      <div class="tcard reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></div><b data-bind="gVeneer"></b><span data-i18n="tVeneer"></span></div>
+      <div class="tcard reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M8.5 13.5L7 21l5-3 5 3-1.5-7.5"/></svg></div><b>100%</b><span data-i18n="tMaterials"></span></div>
+      <div class="tcard reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/></svg></div><b data-i18n="tInstallB"></b><span data-i18n="tInstall"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="sec" id="reviews">
+  <div class="container">
+    <div class="head reveal">
+      <span class="tag" data-i18n="reviewsTag"></span><h2 data-i18n="reviewsTitle"></h2>
+      <div class="rating-badge"><span class="stars">★★★★★</span><b data-bind="rating"></b><span data-i18n="onGoogle" style="color:var(--muted)"></span></div>
+    </div>
+    <div class="reviews" id="reviewsGrid"></div>
+  </div>
+</section>
+
+<!-- DOCTOR -->
+<section class="sec trust" id="doctor">
+  <div class="container doc-in">
+    <div class="doc-wrap reveal">
+      <div class="doc-photo" data-img="images/doctor.jpg"><span class="ph-ic">👨‍⚕️</span><span class="hint">images/doctor.jpg</span></div>
+      <div class="doc-badge"><b data-bind="yearsPlus"></b><span data-i18n="statYears"></span></div>
+    </div>
+    <div class="reveal">
+      <span class="tag" data-i18n="doctorTag"></span>
+      <h2 class="h2" data-bind="doctor"></h2>
+      <p style="color:var(--muted);font-size:1.1rem" data-bind="specialty"></p>
+      <ul class="quals">
+        <li data-i18n="q1"></li><li data-i18n="q2"></li><li data-i18n="q3"></li><li data-bind="q4"></li>
+      </ul>
+      <div class="actions" style="margin-top:26px"><a href="#booking" class="btn dark" data-i18n="bookNow"></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="sec book" id="booking">
+  <div class="blob b2"></div>
+  <div class="container">
+    <div class="head reveal"><span class="tag" data-i18n="bookTag"></span><h2 data-i18n="bookTitle"></h2><p data-i18n="bookSub"></p></div>
+    <div class="book-in">
+      <form id="bookForm" class="reveal">
+        <div><label><span data-i18n="fName"></span><input name="name" required data-i18n-ph="fNamePh"></label></div>
+        <div><label><span data-i18n="fPhone"></span><input name="phone" type="tel" required placeholder="01xxxxxxxxx" dir="ltr"></label></div>
+        <div><label><span data-i18n="fService"></span><select name="service" id="svcSelect"></select></label></div>
+        <div><label><span data-i18n="fDate"></span><input name="date" type="date" required></label></div>
+        <div class="full"><label><span data-i18n="fNotes"></span><textarea name="notes" rows="2" data-i18n-ph="fNotesPh"></textarea></label></div>
+        <button class="btn wa full" type="submit"><svg><use href="#wa"/></svg><span data-i18n="fSend"></span></button>
+      </form>
+      <div class="info reveal">
+        <div class="ibox"><h3>🕒 <span data-i18n="hoursTitle"></span></h3><div id="hoursList"></div></div>
+        <div class="ibox"><h3>📍 <span data-i18n="addressTitle"></span></h3><p data-bind="address"></p></div>
+        <div class="ibox"><h3>📞 <span data-i18n="phoneTitle"></span></h3><p><a class="js-tel" dir="ltr"></a></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section class="sec map" id="map">
+  <div class="container">
+    <div class="head reveal"><h2 data-i18n="mapTitle"></h2></div>
+    <iframe id="mapFrame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="map"></iframe>
+  </div>
+</section>
+
+<footer>
+  <div class="container foot">
+    <span>© <span id="year"></span> <span data-bind="name"></span> — <span data-i18n="rights"></span></span>
+    <a class="js-wa" target="_blank" rel="noopener" dir="ltr" data-bind="phoneShown"></a>
+  </div>
+</footer>
+
+<a class="wa-float js-wa" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#wa"/></svg></a>
+
+<script>
+const I18N = {
+  ar: {
+    demo:"نموذج تجريبي — البيانات للعرض فقط", bookToday:"احجز دلوقتي",
+    navServices:"الخدمات", navHollywood:"ابتسامة هوليوود", navResults:"قبل وبعد", navReviews:"آراء المرضى", navDoctor:"الدكتور",
+    bookNow:"احجز موعدك", langBtn:"English",
+    heroPill:"تقييم المرضى على جوجل", heroH1a:"ابتسامتك تستاهل", heroH1b:"أحسن عناية",
+    heroSub:"علاج أسنان من غير ألم، بأحدث الأجهزة وخامات أصلية وأسعار واضحة من الأول. احجز في دقيقة على واتساب.",
+    whatsapp:"كلمنا واتساب", chk1:"تعقيم كامل", chk2:"خامات أصلية", chk3:"تقسيط مريح",
+    implantWarranty:"ضمان على الزراعة", checkupLabel:"سعر الكشف", originalShort:"أصلية 100%", originalMaterials:"خامات بفاتورة",
+    statYears:"سنين خبرة", statPatients:"مريض سعيد", statDoctors:"أطباء متخصصين", statRating:"تقييم جوجل",
+    brandsTitle:"بنشتغل بخامات من",
+    servicesTag:"خدماتنا", servicesTitle:"كل اللي سنانك محتاجاه", servicesSub:"في مكان واحد، وبأسعار معروفة قبل ما تبدأ",
+    s_cleaning:"تنظيف وتلميع", s_cleaning_d:"إزالة الجير والتصبغات وحماية اللثة.",
+    s_filling:"حشو تجميلي", s_filling_d:"حشو بلون السنة الطبيعي ومن غير ألم.",
+    s_root:"علاج عصب", s_root_d:"علاج جذور بالأجهزة الحديثة في جلسات أقل.",
+    s_ortho:"تقويم الأسنان", s_ortho_d:"تقويم معدني وشفاف للكبار والأطفال.",
+    s_implant:"زراعة الأسنان", s_implant_d:"زرعات أصلية بضمان مكتوب.",
+    s_white:"تبييض بالليزر", s_white_d:"ابتسامة أفتح بدرجات في جلسة واحدة.",
+    s_checkup:"كشف", s_hollywood:"ابتسامة هوليوود",
+    priceFrom:"يبدأ من {n} ج", priceCase:"حسب الحالة", egp:"{n} ج",
+    hwTag:"الأكثر طلباً", hwTitleA:"ابتسامة هوليوود", hwTitleB:"بخامات أصلية",
+    hwSub:"فينير E-max أو زيركون بيتصمم على شكل وشّك، عشان الابتسامة تبان طبيعية مش صناعية.",
+    hwStep1:"كشف وتصوير", hwStep1d:"صور وأشعة لتقييم السنان واللثة.",
+    hwStep2:"تصميم ديجيتال", hwStep2d:"تشوف ابتسامتك الجديدة قبل ما نبدأ.",
+    hwStep3:"تركيب الفينير", hwStep3d:"في جلستين أو تلاتة بس.",
+    hwPriceLabel:"السن يبدأ من", currency:"جنيه", hwCta:"احجز استشارة", seeResults:"شوف النتائج",
+    hwImgHint:"حط صورة ابتسامة من شغل العيادة: images/hollywood.jpg",
+    resultsTag:"النتائج", resultsTitle:"قبل وبعد", resultsSub:"اسحب الخط يمين وشمال عشان تشوف الفرق",
+    before:"قبل", after:"بعد", case1:"ابتسامة هوليوود", case2:"تقويم الأسنان", case3:"تبييض بالليزر",
+    trustTag:"ضمان", trustTitle:"شغلنا مضمون ومكتوب",
+    tImplant:"ضمان على الزراعة", tVeneer:"ضمان على الفينير", tMaterials:"خامات أصلية بفاتورة", tInstallB:"تقسيط", tInstall:"على العلاجات الكبيرة",
+    years:"{n} سنين", yearsPlus:"+{n}",
+    reviewsTag:"آراء المرضى", reviewsTitle:"بيقولوا إيه عننا", onGoogle:"على جوجل ماب",
+    reviewEmpty:"هنا تقييم حقيقي من جوجل ماب بتاعة العيادة — بيتضاف من لوحة التحكم",
+    doctorTag:"الدكتور", q1:"بكالوريوس طب وجراحة الفم والأسنان", q2:"ماجستير في تجميل الأسنان", q3:"عضو نقابة أطباء الأسنان", q4:"خبرة أكتر من {n} سنين",
+    bookTag:"احجز", bookTitle:"احجز موعدك في دقيقة", bookSub:"املا البيانات والحجز هيوصلنا على واتساب على طول",
+    fName:"الاسم", fNamePh:"اسمك", fPhone:"رقم الموبايل", fService:"الخدمة", fDate:"اليوم المناسب", fNotes:"ملاحظات", fNotesPh:"اختياري",
+    fSend:"ابعت الحجز على واتساب",
+    hoursTitle:"مواعيد العمل", addressTitle:"العنوان", phoneTitle:"تليفون", mapTitle:"مكان العيادة", rights:"جميع الحقوق محفوظة",
+    waHello:"أهلاً، عايز أحجز ميعاد", msgTitle:"حجز جديد", msgName:"الاسم", msgPhone:"الموبايل", msgService:"الخدمة", msgDate:"اليوم", msgNotes:"ملاحظات"
+  },
+  en: {
+    demo:"Demo website — sample data only", bookToday:"Book now",
+    navServices:"Services", navHollywood:"Hollywood Smile", navResults:"Before & After", navReviews:"Reviews", navDoctor:"Doctor",
+    bookNow:"Book appointment", langBtn:"عربي",
+    heroPill:"patient rating on Google", heroH1a:"Your smile deserves", heroH1b:"the very best care",
+    heroSub:"Pain-free dentistry with modern equipment, original materials and clear prices upfront. Book in a minute on WhatsApp.",
+    whatsapp:"Chat on WhatsApp", chk1:"Full sterilization", chk2:"Original materials", chk3:"Easy installments",
+    implantWarranty:"Implant warranty", checkupLabel:"Check-up fee", originalShort:"100% original", originalMaterials:"Invoiced materials",
+    statYears:"Years of experience", statPatients:"Happy patients", statDoctors:"Specialist doctors", statRating:"Google rating",
+    brandsTitle:"We work with materials from",
+    servicesTag:"Our services", servicesTitle:"Everything your teeth need", servicesSub:"All in one place, with prices you know before you start",
+    s_cleaning:"Cleaning & Polishing", s_cleaning_d:"Remove tartar and stains and protect your gums.",
+    s_filling:"Cosmetic Fillings", s_filling_d:"Tooth-coloured fillings, completely pain-free.",
+    s_root:"Root Canal", s_root_d:"Modern root canal treatment in fewer sessions.",
+    s_ortho:"Orthodontics", s_ortho_d:"Metal and clear braces for adults and kids.",
+    s_implant:"Dental Implants", s_implant_d:"Original implants with a written warranty.",
+    s_white:"Laser Whitening", s_white_d:"Several shades brighter in one session.",
+    s_checkup:"Check-up", s_hollywood:"Hollywood Smile",
+    priceFrom:"From EGP {n}", priceCase:"Per case", egp:"EGP {n}",
+    hwTag:"Most popular", hwTitleA:"Hollywood Smile", hwTitleB:"with original materials",
+    hwSub:"E-max or zirconia veneers designed around your face, so your smile looks natural — not fake.",
+    hwStep1:"Exam & photos", hwStep1d:"Photos and X-rays to assess teeth and gums.",
+    hwStep2:"Digital smile design", hwStep2d:"See your new smile before we start.",
+    hwStep3:"Veneer fitting", hwStep3d:"In just two or three sessions.",
+    hwPriceLabel:"Per tooth from", currency:"EGP", hwCta:"Book a consultation", seeResults:"See results",
+    hwImgHint:"Add a smile photo from the clinic: images/hollywood.jpg",
+    resultsTag:"Results", resultsTitle:"Before & After", resultsSub:"Drag the line left and right to see the difference",
+    before:"Before", after:"After", case1:"Hollywood Smile", case2:"Orthodontics", case3:"Laser Whitening",
+    trustTag:"Warranty", trustTitle:"Our work is guaranteed in writing",
+    tImplant:"Implant warranty", tVeneer:"Veneer warranty", tMaterials:"Original, invoiced materials", tInstallB:"Installments", tInstall:"On major treatments",
+    years:"{n} years", yearsPlus:"{n}+",
+    reviewsTag:"Reviews", reviewsTitle:"What our patients say", onGoogle:"on Google Maps",
+    reviewEmpty:"A real Google Maps review from the clinic goes here — added from the dashboard",
+    doctorTag:"The doctor", q1:"Bachelor of Oral & Dental Surgery", q2:"Master's in Cosmetic Dentistry", q3:"Member of the Egyptian Dental Syndicate", q4:"More than {n} years of experience",
+    bookTag:"Booking", bookTitle:"Book your visit in a minute", bookSub:"Fill in your details and your booking reaches us on WhatsApp instantly",
+    fName:"Name", fNamePh:"Your name", fPhone:"Mobile number", fService:"Service", fDate:"Preferred day", fNotes:"Notes", fNotesPh:"Optional",
+    fSend:"Send booking on WhatsApp",
+    hoursTitle:"Working hours", addressTitle:"Address", phoneTitle:"Phone", mapTitle:"Find us", rights:"All rights reserved",
+    waHello:"Hello, I'd like to book an appointment", msgTitle:"New booking", msgName:"Name", msgPhone:"Mobile", msgService:"Service", msgDate:"Day", msgNotes:"Notes"
+  }
+};
+
+const ICONS = {
+  cleaning:'<path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M5 17l.7 1.6 1.6.7-1.6.7L5 21.6l-.7-1.6-1.6-.7 1.6-.7z"/>',
+  filling:'<path d="M12 4c-1.5-1.3-4-1.5-5.2-.4C5 5 5.2 8 6 10.5c.7 2.2 1 4.2 1.4 6.6.3 1.8 1 2.9 1.9 2.9s.9-2.5 1.4-3.8c.3-.7.9-.7 1.2 0 .5 1.3.5 3.8 1.4 3.8s1.6-1.1 1.9-2.9c.4-2.4.7-4.4 1.4-6.6.8-2.5 1-5.5-.8-6.9C17 2.5 13.5 2.7 12 4z"/><circle cx="12" cy="9" r="1.6"/>',
+  root:'<path d="M12 4c-1.5-1.3-4-1.5-5.2-.4C5 5 5.2 8 6 10.5c.7 2.2 1 4.2 1.4 6.6.3 1.8 1 2.9 1.9 2.9s.9-2.5 1.4-3.8c.3-.7.9-.7 1.2 0 .5 1.3.5 3.8 1.4 3.8s1.6-1.1 1.9-2.9c.4-2.4.7-4.4 1.4-6.6.8-2.5 1-5.5-.8-6.9C17 2.5 13.5 2.7 12 4z"/><path d="M10 9v5M14 9v5"/>',
+  ortho:'<path d="M3 12h18"/><rect x="4.5" y="9" width="3" height="6" rx="1"/><rect x="10.5" y="9" width="3" height="6" rx="1"/><rect x="16.5" y="9" width="3" height="6" rx="1"/>',
+  implant:'<path d="M7 3h10l-1 4H8z"/><path d="M9 10h6M9.5 13h5M10 16h4M11 19h2"/><path d="M12 7v14"/>',
+  white:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'
+};
+const SERVICES = [
+  { key:"cleaning", price:"cleaning" }, { key:"filling", price:"filling" }, { key:"root", price:"rootCanal" },
+  { key:"ortho", price:null }, { key:"implant", price:null }, { key:"white", price:"whitening" }
+];
+
+let C = null;
+let lang = new URLSearchParams(location.search).get("lang") || localStorage.getItem("lang") || "ar";
+if (!I18N[lang]) lang = "ar";
+
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const t = (k, vars) => { let s = (I18N[lang][k] ?? k); if (vars) for (const v in vars) s = s.replace(`{${v}}`, vars[v]); return s; };
+const L = obj => (obj && typeof obj === "object") ? (obj[lang] || obj.ar || obj.en || "") : (obj ?? "");
+const fmt = n => Number(n).toLocaleString("en-US");
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+
+function render() {
+  const html = document.documentElement;
+  html.lang = lang; html.dir = lang === "ar" ? "rtl" : "ltr";
+  document.title = L(C.clinic.name);
+
+  $$("[data-i18n]").forEach(e => e.textContent = t(e.dataset.i18n));
+  $$("[data-i18n-ph]").forEach(e => e.placeholder = t(e.dataset.i18nPh));
+
+  const binds = {
+    name: L(C.clinic.name), doctor: L(C.clinic.doctor), specialty: L(C.clinic.specialty),
+    address: L(C.clinic.address), offer: L(C.offer.text),
+    rating: Number(C.stats.rating).toFixed(1),
+    gImplant: t("years", { n: C.guarantee.implantYears }), gVeneer: t("years", { n: C.guarantee.veneerYears }),
+    checkup: t("egp", { n: fmt(C.prices.checkup) }), veneer: fmt(C.prices.veneer),
+    yearsPlus: t("yearsPlus", { n: C.stats.years }), q4: t("q4", { n: C.stats.years }),
+    phoneShown: "+" + C.clinic.phone
+  };
+  $$("[data-bind]").forEach(e => { if (e.dataset.bind in binds) e.textContent = binds[e.dataset.bind]; });
+
+  $("#demoBar").hidden = !ClinicStore.CFG.showDemoBanner;
+  $("#offerBar").hidden = !C.offer.show;
+
+  const waText = encodeURIComponent(t("waHello"));
+  $$(".js-wa").forEach(a => a.href = `https://wa.me/${C.clinic.phone}?text=${waText}`);
+  $$(".js-tel").forEach(a => { a.href = `tel:+${C.clinic.phone}`; a.textContent = "+" + C.clinic.phone; });
+  const mapSrc = `https://maps.google.com/maps?q=${encodeURIComponent(C.clinic.mapQuery)}&output=embed&hl=${lang}`;
+  if ($("#mapFrame").src !== mapSrc) $("#mapFrame").src = mapSrc;
+
+  // brands marquee (two copies for seamless loop)
+  const brands = String(C.brands).split(/[,·]/).map(s => s.trim()).filter(Boolean);
+  const mq = $("#marquee"); mq.textContent = "";
+  for (let i = 0; i < 4; i++) brands.forEach(b => mq.appendChild(el("span", "", b)));
+
+  // services
+  const sg = $("#servicesGrid"); sg.textContent = "";
+  SERVICES.forEach(s => {
+    const card = el("div", "svc reveal in");
+    const ic = el("div", "ic");
+    ic.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[s.key]}</svg>`;
+    card.append(ic, el("h3", "", t("s_" + s.key)), el("p", "", t("s_" + s.key + "_d")),
+      el("span", "price", s.price ? t("priceFrom", { n: fmt(C.prices[s.price]) }) : t("priceCase")));
+    sg.appendChild(card);
+  });
+
+  // service select
+  const sel = $("#svcSelect"); sel.textContent = "";
+  ["checkup", "cleaning", "filling", "root", "ortho", "implant", "white", "hollywood"].forEach(k => sel.appendChild(el("option", "", t("s_" + k))));
+
+  // before/after
+  const bg = $("#baGrid"); bg.textContent = "";
+  [1, 2, 3].forEach(i => {
+    const card = el("div", "ba-card reveal in");
+    const ba = el("div", "ba"); ba.dir = "ltr";
+    ba.innerHTML = `
+      <div class="ba-layer after"><svg viewBox="0 0 140 160"><use href="#tooth" fill="url(#gTooth)"/></svg></div>
+      <div class="ba-layer before"><svg viewBox="0 0 140 160"><use href="#tooth" fill="url(#gStain)"/></svg></div>
+      <div class="ba-line"></div>
+      <span class="ba-lbl l"></span><span class="ba-lbl r"></span>
+      <input type="range" min="0" max="100" value="50">`;
+    ba.querySelector(".l").textContent = t("before");
+    ba.querySelector(".r").textContent = t("after");
+    const range = ba.querySelector("input");
+    range.setAttribute("aria-label", t("before") + " / " + t("after"));
+    range.addEventListener("input", () => ba.style.setProperty("--pos", range.value + "%"));
+    loadImg(`images/before-${i}.jpg`, u => { ba.querySelector(".before").style.backgroundImage = `url("${u}")`; ba.classList.add("has-img"); });
+    loadImg(`images/after-${i}.jpg`, u => { ba.querySelector(".after").style.backgroundImage = `url("${u}")`; });
+    card.append(ba, el("h3", "", t("case" + i)));
+    bg.appendChild(card);
+  });
+
+  // reviews
+  const rg = $("#reviewsGrid"); rg.textContent = "";
+  const revs = (C.reviews || []).filter(r => r && r.text);
+  if (revs.length) {
+    revs.forEach(r => {
+      const card = el("div", "review reveal in");
+      const who = el("div", "who");
+      who.append(el("span", "av", (r.name || "?").trim().charAt(0)), el("span", "", r.name || ""));
+      card.append(el("div", "stars", "★".repeat(Math.max(1, Math.min(5, Number(r.stars) || 5)))), el("p", "", r.text), who);
+      rg.appendChild(card);
+    });
+  } else {
+    for (let i = 0; i < 3; i++) rg.appendChild(el("div", "review empty reveal in", t("reviewEmpty")));
+  }
+
+  // hours
+  const hl = $("#hoursList"); hl.textContent = "";
+  (C.hours || []).forEach(h => { const row = el("div", "hours-row"); row.append(el("span", "", L(h.day)), el("span", "", L(h.time))); hl.appendChild(row); });
+
+  // counters
+  $$("[data-count]").forEach(e => e.dataset.done = "");
+  observeCounters();
+}
+
+function loadImg(src, ok) { const i = new Image(); i.onload = () => ok(src); i.src = src; }
+
+// animated counters
+function animateCount(e) {
+  const key = e.dataset.count, target = Number(C.stats[key]) || 0;
+  const dec = key === "rating" ? 1 : 0, suffix = key === "rating" ? "" : "+";
+  const dur = 1600, start = performance.now();
+  const step = now => {
+    const p = Math.min(1, (now - start) / dur), v = target * (1 - Math.pow(1 - p, 3));
+    e.textContent = (dec ? v.toFixed(1) : fmt(Math.round(v))) + (p === 1 ? suffix : "");
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+let countObs;
+function observeCounters() {
+  if (!("IntersectionObserver" in window)) { $$("[data-count]").forEach(animateCount); return; }
+  countObs && countObs.disconnect();
+  countObs = new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting && !en.target.dataset.done) { en.target.dataset.done = "1"; animateCount(en.target); }
+  }), { threshold: .4 });
+  $$("[data-count]").forEach(e => countObs.observe(e));
+}
+
+// reveal on scroll
+const revObs = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(en => {
+  if (en.isIntersecting) { en.target.classList.add("in"); revObs.unobserve(en.target); }
+}), { threshold: .12 }) : null;
+$$(".reveal").forEach(e => revObs ? revObs.observe(e) : e.classList.add("in"));
+
+// header style on scroll
+const hdr = $("#hdr");
+const onScroll = () => hdr.classList.toggle("scrolled", window.scrollY > 40);
+window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+// mobile menu
+$("#menuBtn").addEventListener("click", () => $("#links").classList.toggle("open"));
+$$("#links a").forEach(a => a.addEventListener("click", () => $("#links").classList.remove("open")));
+
+// language toggle
+$("#langBtn").addEventListener("click", () => {
+  lang = lang === "ar" ? "en" : "ar";
+  localStorage.setItem("lang", lang);
+  render();
+});
+
+// static images
+$$("[data-img]").forEach(e => loadImg(e.dataset.img, u => { e.style.backgroundImage = `url("${u}")`; e.classList.add("has-img"); }));
+
+// booking -> WhatsApp
+$("#bookForm").addEventListener("submit", ev => {
+  ev.preventDefault();
+  const f = new FormData(ev.target);
+  const msg = `${t("msgTitle")} 🦷
+${t("msgName")}: ${f.get("name")}
+${t("msgPhone")}: ${f.get("phone")}
+${t("msgService")}: ${f.get("service")}
+${t("msgDate")}: ${f.get("date")}
+${t("msgNotes")}: ${f.get("notes") || "-"}`;
+  window.open(`https://wa.me/${C.clinic.phone}?text=${encodeURIComponent(msg)}`, "_blank");
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+ClinicStore.load().then(data => { C = data; render(); });
+</script>
+</body>
+</html>

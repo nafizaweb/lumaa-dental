@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة التحكم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<script src="content.js"></script>
+<style>
+  :root{--ink:#061219;--navy:#0a2230;--teal:#14b8a6;--cyan:#38bdf8;--grad:linear-gradient(120deg,#2dd4bf,#38bdf8 55%,#a78bfa);
+        --text:#0f1f2a;--muted:#64748b;--line:#e4ecf0;--bg:#f3f7f9;--r:18px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit}
+
+  /* login */
+  .login{min-height:100vh;display:grid;place-items:center;background:radial-gradient(900px 500px at 80% -10%,#123b52,transparent 60%),linear-gradient(180deg,var(--ink),var(--navy));padding:20px}
+  .login-card{width:min(400px,100%);background:#fff;border-radius:24px;padding:34px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+  .login-card h1{font-size:1.5rem;margin-bottom:4px}
+  .login-card p{color:var(--muted);margin-bottom:22px}
+  .login-card .field{margin-bottom:14px}
+  .err{color:#dc2626;font-size:.9rem;min-height:1.4em;margin-top:6px}
+
+  /* layout */
+  .app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+  aside{background:var(--ink);color:#cbd5e1;padding:24px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px}
+  .brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:1.1rem;padding:0 8px 22px}
+  .brand i{width:36px;height:36px;border-radius:11px;background:var(--grad);display:grid;place-items:center;font-style:normal;color:#04212b}
+  aside a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;font-weight:600;transition:background .2s}
+  aside a:hover,aside a.active{background:rgba(255,255,255,.08);color:#fff}
+  aside .spacer{flex:1}
+  aside .mode{font-size:.8rem;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.06)}
+  aside .mode b{color:#5eead4}
+  .side-btn{background:transparent;border:1px solid rgba(255,255,255,.15);color:#cbd5e1;border-radius:12px;padding:9px;cursor:pointer}
+
+  main{padding:28px 34px 120px;max-width:1000px;width:100%}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+  .top h1{font-size:1.7rem;font-weight:800}
+  .top p{color:var(--muted)}
+  .demo-note{background:#fff7e0;border:1px solid #f5d98a;color:#7a5a00;border-radius:14px;padding:12px 16px;margin-bottom:22px;font-size:.95rem}
+
+  .panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px;margin-bottom:22px;scroll-margin-top:20px}
+  .panel h2{font-size:1.2rem;font-weight:800;display:flex;align-items:center;gap:10px;margin-bottom:4px}
+  .panel > p{color:var(--muted);font-size:.92rem;margin-bottom:18px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:14px}
+  .row.three{grid-template-columns:repeat(3,1fr)}
+  .field label{display:block;font-weight:700;font-size:.88rem;margin-bottom:6px}
+  .field label small{color:var(--muted);font-weight:600}
+  input,textarea,select{width:100%;padding:11px 13px;border:1px solid #d6e2e7;border-radius:11px;font-family:inherit;font-size:.98rem;background:#fbfdfe;color:var(--text)}
+  input:focus,textarea:focus{outline:2px solid var(--cyan);border-color:transparent}
+  input[dir=ltr]{text-align:left}
+  .lang-tag{display:inline-block;font-size:.7rem;font-weight:800;background:#e0f2fe;color:#0369a1;border-radius:6px;padding:0 6px;margin-inline-start:6px}
+  .switch{display:flex;align-items:center;gap:12px;font-weight:700;cursor:pointer;margin-bottom:16px}
+  .switch input{width:auto;transform:scale(1.4)}
+
+  .rep-item{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;background:#fbfdfe;position:relative}
+  .rep-item .del{position:absolute;top:10px;inset-inline-end:10px;background:#fee2e2;color:#b91c1c;border:0;border-radius:8px;padding:2px 10px;cursor:pointer;font-weight:700}
+  .rep-item .row{margin-bottom:10px}
+  .rep-item .row:last-child{margin-bottom:0}
+  .add{background:#e6fbf8;color:#0e766e;border:1px dashed #5eead4;border-radius:12px;padding:10px 18px;font-weight:700;cursor:pointer}
+
+  .savebar{position:fixed;bottom:0;inset-inline:250px 0;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:14px 34px;display:flex;gap:12px;align-items:center;z-index:20}
+  html[dir=rtl] .savebar{right:250px;left:0}
+  .savebar .status{color:var(--muted);font-size:.9rem;margin-inline-end:auto}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 24px;border-radius:999px;font-weight:800;border:0;cursor:pointer;font-size:.98rem}
+  .btn.primary{background:var(--grad);color:#04212b}
+  .btn.ghost{background:#fff;border:1px solid var(--line);color:var(--text)}
+  .btn:disabled{opacity:.6;cursor:wait}
+
+  .toast{position:fixed;top:20px;left:50%;transform:translate(-50%,-120%);background:var(--navy);color:#fff;padding:12px 22px;border-radius:999px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .3s;z-index:100}
+  .toast.show{transform:translate(-50%,0)}
+  .toast.bad{background:#b91c1c}
+
+  .hidden{display:none!important}
+
+  @media (max-width:900px){
+    .app{grid-template-columns:1fr}
+    aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;padding:14px}
+    aside .brand{width:100%;padding-bottom:8px}
+    aside .spacer,aside .mode{display:none}
+    main{padding:20px 16px 120px}
+    .savebar,html[dir=rtl] .savebar{right:0;left:0;padding:10px 12px;gap:8px}
+    .savebar .status,#exportBtn{display:none}
+    .savebar .btn{padding:10px 16px;font-size:.92rem;flex:1;justify-content:center}
+    .row,.row.three{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- LOGIN (only when Supabase is connected) -->
+<div class="login hidden" id="loginView">
+  <form class="login-card" id="loginForm">
+    <h1>🦷 لوحة التحكم</h1>
+    <p>سجّل دخول عشان تعدّل بيانات الموقع</p>
+    <div class="field"><label>الإيميل</label><input type="email" id="lEmail" required dir="ltr" autocomplete="username"></div>
+    <div class="field"><label>كلمة السر</label><input type="password" id="lPass" required dir="ltr" autocomplete="current-password"></div>
+    <button class="btn primary" style="width:100%;justify-content:center" id="lBtn">دخول</button>
+    <div class="err" id="lErr"></div>
+  </form>
+</div>
+
+<!-- DASHBOARD -->
+<div class="app hidden" id="appView">
+  <aside>
+    <div class="brand"><i>🦷</i> لوحة التحكم</div>
+    <a href="#p-general">🏥 بيانات العيادة</a>
+    <a href="#p-offer">🎁 العرض</a>
+    <a href="#p-prices">💰 الأسعار</a>
+    <a href="#p-numbers">📊 الأرقام والضمان</a>
+    <a href="#p-hours">🕒 مواعيد العمل</a>
+    <a href="#p-reviews">⭐ آراء المرضى</a>
+    <div class="spacer"></div>
+    <div class="mode" id="modeBox"></div>
+    <a href="index.html" target="_blank">↗ عرض الموقع</a>
+    <button class="side-btn hidden" id="logoutBtn">تسجيل خروج</button>
+  </aside>
+
+  <main>
+    <div class="top">
+      <div><h1>أهلاً 👋</h1><p>عدّل أي حاجة ودوس "حفظ"، والموقع هيتحدث على طول.</p></div>
+    </div>
+    <div class="demo-note hidden" id="demoNote">
+      <b>وضع تجريبي:</b> التعديلات بتتحفظ على الجهاز والمتصفح ده بس، عشان تجرب. لما تربط قاعدة البيانات (ملف SETUP.md) التعديلات هتظهر لكل الناس.
+    </div>
+
+    <section class="panel" id="p-general">
+      <h2>🏥 بيانات العيادة</h2><p>الاسم والدكتور والتليفون والعنوان. كل نص ليه نسخة عربي ونسخة إنجليزي.</p>
+      <div class="row">
+        <div class="field"><label>اسم العيادة <span class="lang-tag">AR</span></label><input data-path="clinic.name.ar"></div>
+        <div class="field"><label>اسم العيادة <span class="lang-tag">EN</span></label><input data-path="clinic.name.en" dir="ltr"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label>اسم الدكتور <span class="lang-tag">AR</span></label><input data-path="clinic.doctor.ar"></div>
+        <div class="field"><label>اسم الدكتور <span class="lang-tag">EN</span></label><input data-path="clinic.doctor.en" dir="ltr"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label>التخصص <span class="lang-tag">AR</span></label><input data-path="clinic.specialty.ar"></div>
+        <div class="field"><label>التخصص <span class="lang-tag">EN</span></label><input data-path="clinic.specialty.en" dir="ltr"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label>العنوان <span class="lang-tag">AR</span></label><input data-path="clinic.address.ar"></div>
+        <div class="field"><label>العنوان <span class="lang-tag">EN</span></label><input data-path="clinic.address.en" dir="ltr"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label>رقم الواتساب <small>(بالصيغة الدولية من غير +، مثال: 201012345678)</small></label><input data-path="clinic.phone" dir="ltr" inputmode="numeric" pattern="[0-9]{10,15}"></div>
+        <div class="field"><label>البحث على الخريطة <small>(اسم المكان زي ما بيظهر على جوجل ماب)</small></label><input data-path="clinic.mapQuery" dir="ltr"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="p-offer">
+      <h2>🎁 العرض</h2><p>الشريط اللي بيظهر فوق الموقع.</p>
+      <label class="switch"><input type="checkbox" data-path="offer.show" data-type="bool"> إظهار شريط العرض</label>
+      <div class="row">
+        <div class="field"><label>نص العرض <span class="lang-tag">AR</span></label><input data-path="offer.text.ar"></div>
+        <div class="field"><label>نص العرض <span class="lang-tag">EN</span></label><input data-path="offer.text.en" dir="ltr"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="p-prices">
+      <h2>💰 الأسعار <small style="color:var(--muted);font-weight:600">(بالجنيه)</small></h2><p>دي الأسعار اللي بتظهر جنب كل خدمة. التقويم والزراعة بيظهر جنبهم "حسب الحالة".</p>
+      <div class="row three">
+        <div class="field"><label>الكشف</label><input type="number" min="0" data-path="prices.checkup" data-type="num"></div>
+        <div class="field"><label>تنظيف وتلميع</label><input type="number" min="0" data-path="prices.cleaning" data-type="num"></div>
+        <div class="field"><label>حشو تجميلي</label><input type="number" min="0" data-path="prices.filling" data-type="num"></div>
+      </div>
+      <div class="row three">
+        <div class="field"><label>علاج عصب</label><input type="number" min="0" data-path="prices.rootCanal" data-type="num"></div>
+        <div class="field"><label>تبييض</label><input type="number" min="0" data-path="prices.whitening" data-type="num"></div>
+        <div class="field"><label>سن الفينير (هوليوود)</label><input type="number" min="0" data-path="prices.veneer" data-type="num"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="p-numbers">
+      <h2>📊 الأرقام والضمان</h2><p>الأرقام اللي بتتعد في أول الموقع، ومدة الضمان، والخامات.</p>
+      <div class="row">
+        <div class="field"><label>سنين الخبرة</label><input type="number" min="0" data-path="stats.years" data-type="num"></div>
+        <div class="field"><label>عدد المرضى</label><input type="number" min="0" data-path="stats.patients" data-type="num"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label>عدد الأطباء</label><input type="number" min="0" data-path="stats.doctors" data-type="num"></div>
+        <div class="field"><label>تقييم جوجل <small>(من 1 لـ 5)</small></label><input type="number" min="1" max="5" step="0.1" data-path="stats.rating" data-type="num"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label>ضمان الزراعة (سنين)</label><input type="number" min="0" data-path="guarantee.implantYears" data-type="num"></div>
+        <div class="field"><label>ضمان الفينير (سنين)</label><input type="number" min="0" data-path="guarantee.veneerYears" data-type="num"></div>
+      </div>
+      <div class="field"><label>الخامات والماركات <small>(افصل بينهم بفاصلة)</small></label><input data-path="brands" dir="ltr"></div>
+    </section>
+
+    <section class="panel" id="p-hours">
+      <h2>🕒 مواعيد العمل</h2><p>كل سطر: الأيام والمواعيد، بالعربي والإنجليزي.</p>
+      <div id="hoursRep"></div>
+      <button class="add" type="button" id="addHour">+ إضافة سطر</button>
+    </section>
+
+    <section class="panel" id="p-reviews">
+      <h2>⭐ آراء المرضى</h2>
+      <p>انقل تقييمات حقيقية من صفحة العيادة على جوجل ماب بس. لو مفيش تقييمات، الموقع بيعرض أماكن فاضية.</p>
+      <div id="reviewsRep"></div>
+      <button class="add" type="button" id="addReview">+ إضافة رأي</button>
+    </section>
+  </main>
+
+  <div class="savebar">
+    <span class="status" id="status">مفيش تعديلات</span>
+    <button class="btn ghost" type="button" id="exportBtn" title="نسخة احتياطية">⬇ نسخة احتياطية</button>
+    <button class="btn ghost" type="button" id="resetBtn">رجوع للافتراضي</button>
+    <button class="btn primary" type="button" id="saveBtn">💾 حفظ</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const S = window.ClinicStore;
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+let C = null, dirty = false, sb = null;
+
+/* ---------- helpers ---------- */
+const getPath = (o, p) => p.split(".").reduce((a, k) => (a == null ? a : a[k]), o);
+function setPath(o, p, v) { const ks = p.split("."); let a = o; ks.slice(0, -1).forEach(k => { if (a[k] == null || typeof a[k] !== "object") a[k] = {}; a = a[k]; }); a[ks[ks.length - 1]] = v; }
+function readInput(inp) {
+  if (inp.dataset.type === "bool") return inp.checked;
+  if (inp.dataset.type === "num") { const n = parseFloat(inp.value); return isNaN(n) ? 0 : n; }
+  return inp.value.trim();
+}
+function writeInput(inp, v) {
+  if (inp.dataset.type === "bool") inp.checked = !!v; else inp.value = v ?? "";
+}
+function toast(msg, bad) {
+  const t = $("#toast"); t.textContent = msg; t.classList.toggle("bad", !!bad); t.classList.add("show");
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2600);
+}
+function markDirty() { dirty = true; $("#status").textContent = "فيه تعديلات لسه ما اتحفظتش"; }
+
+/* ---------- repeaters (hours, reviews) ---------- */
+const REPEATERS = {
+  hours: {
+    box: "#hoursRep", blank: () => ({ day: { ar: "", en: "" }, time: { ar: "", en: "" } }),
+    rows: [
+      [["day.ar", "الأيام", "AR"], ["day.en", "Days", "EN"]],
+      [["time.ar", "المواعيد", "AR"], ["time.en", "Time", "EN"]]
+    ]
+  },
+  reviews: {
+    box: "#reviewsRep", blank: () => ({ name: "", text: "", stars: 5 }),
+    rows: [
+      [["name", "اسم المريض"], ["stars", "عدد النجوم (1-5)", null, "num"]],
+      [["text", "الرأي", null, "textarea"]]
+    ]
+  }
+};
+function renderRepeater(key) {
+  const R = REPEATERS[key], box = $(R.box); box.textContent = "";
+  (C[key] || []).forEach((item, idx) => {
+    const wrap = document.createElement("div"); wrap.className = "rep-item";
+    const del = document.createElement("button"); del.type = "button"; del.className = "del"; del.textContent = "حذف";
+    del.onclick = () => { collect(); C[key].splice(idx, 1); renderRepeater(key); markDirty(); };
+    wrap.appendChild(del);
+    R.rows.forEach(r => {
+      const row = document.createElement("div"); row.className = "row";
+      if (r.length === 1) row.style.gridTemplateColumns = "1fr";
+      r.forEach(([path, label, lt, kind]) => {
+        const f = document.createElement("div"); f.className = "field";
+        const lab = document.createElement("label"); lab.textContent = label;
+        if (lt) { const s = document.createElement("span"); s.className = "lang-tag"; s.textContent = lt; lab.appendChild(s); }
+        const inp = document.createElement(kind === "textarea" ? "textarea" : "input");
+        if (kind === "textarea") inp.rows = 3;
+        if (kind === "num") { inp.type = "number"; inp.min = 1; inp.max = 5; inp.dataset.type = "num"; }
+        if (lt === "EN") inp.dir = "ltr";
+        inp.dataset.rep = key; inp.dataset.idx = idx; inp.dataset.sub = path;
+        writeInput(inp, getPath(item, path));
+        f.append(lab, inp); row.appendChild(f);
+      });
+      wrap.appendChild(row);
+    });
+    box.appendChild(wrap);
+  });
+}
+
+/* ---------- form <-> data ---------- */
+function fill() {
+  $$("[data-path]").forEach(inp => writeInput(inp, getPath(C, inp.dataset.path)));
+  Object.keys(REPEATERS).forEach(renderRepeater);
+}
+function collect() {
+  $$("[data-path]").forEach(inp => setPath(C, inp.dataset.path, readInput(inp)));
+  $$("[data-rep]").forEach(inp => {
+    const item = C[inp.dataset.rep][+inp.dataset.idx];
+    if (item) setPath(item, inp.dataset.sub, readInput(inp));
+  });
+  C.stats.rating = Math.max(1, Math.min(5, C.stats.rating || 5));
+  C.reviews.forEach(r => r.stars = Math.max(1, Math.min(5, Math.round(r.stars || 5))));
+  C.clinic.phone = String(C.clinic.phone).replace(/\D/g, "");
+  return C;
+}
+
+/* ---------- save ---------- */
+async function save() {
+  collect();
+  const btn = $("#saveBtn"); btn.disabled = true; btn.textContent = "بيحفظ...";
+  try {
+    if (S.hasDB) {
+      const { data, error } = await sb.from("site_content")
+        .update({ data: C, updated_at: new Date().toISOString() }).eq("id", 1).select("id");
+      if (error) throw error;
+      if (!data || !data.length) throw new Error("الحساب ده مالوش صلاحية تعديل");
+    } else {
+      localStorage.setItem(S.LS_KEY, JSON.stringify(C));
+    }
+    dirty = false;
+    $("#status").textContent = "اتحفظ " + new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
+    toast("✅ اتحفظ، والموقع اتحدث");
+  } catch (e) {
+    console.error(e);
+    toast("❌ الحفظ ما نجحش: " + (e.message || e), true);
+  } finally {
+    btn.disabled = false; btn.textContent = "💾 حفظ";
+  }
+}
+
+/* ---------- boot ---------- */
+async function openDashboard() {
+  $("#loginView").classList.add("hidden");
+  $("#appView").classList.remove("hidden");
+  C = await S.load();
+  fill();
+  $("#modeBox").innerHTML = S.hasDB ? "الحالة: <b>متصل أونلاين</b>" : "الحالة: <b>وضع تجريبي</b>";
+  $("#demoNote").classList.toggle("hidden", S.hasDB);
+  $("#logoutBtn").classList.toggle("hidden", !S.hasDB);
+}
+
+document.addEventListener("input", e => { if (e.target.closest("#appView main")) markDirty(); });
+$("#saveBtn").onclick = save;
+document.addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key === "s") { e.preventDefault(); save(); } });
+$("#addHour").onclick = () => { collect(); C.hours.push(REPEATERS.hours.blank()); renderRepeater("hours"); markDirty(); };
+$("#addReview").onclick = () => { collect(); C.reviews.push(REPEATERS.reviews.blank()); renderRepeater("reviews"); markDirty(); };
+$("#resetBtn").onclick = () => {
+  if (!confirm("هترجع كل البيانات للقيم الافتراضية. التغيير ده مش هيتحفظ غير لما تدوس حفظ. متأكد؟")) return;
+  C = S.clone(S.DEFAULT_CONTENT); fill(); markDirty();
+};
+$("#exportBtn").onclick = () => {
+  collect();
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(C, null, 2)], { type: "application/json" }));
+  a.download = "clinic-content-backup.json"; a.click(); URL.revokeObjectURL(a.href);
+};
+window.addEventListener("beforeunload", e => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+
+(async function init() {
+  if (!S.hasDB) return openDashboard();
+  if (!window.supabase) { toast("مش قادر يحمّل مكتبة Supabase. اتأكد من الإنترنت.", true); return; }
+  sb = window.supabase.createClient(S.CFG.supabaseUrl, S.CFG.supabaseAnonKey);
+  const { data: { session } } = await sb.auth.getSession();
+  if (session) return openDashboard();
+  $("#loginView").classList.remove("hidden");
+  $("#loginForm").onsubmit = async e => {
+    e.preventDefault();
+    $("#lErr").textContent = ""; $("#lBtn").disabled = true;
+    const { error } = await sb.auth.signInWithPassword({ email: $("#lEmail").value.trim(), password: $("#lPass").value });
+    $("#lBtn").disabled = false;
+    if (error) { $("#lErr").textContent = "الإيميل أو كلمة السر غلط"; return; }
+    openDashboard();
+  };
+  $("#logoutBtn").onclick = async () => { await sb.auth.signOut(); location.reload(); };
+})();
+</script>
+</body>
+</html>
